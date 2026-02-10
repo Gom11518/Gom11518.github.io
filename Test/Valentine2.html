@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; background-color: #ffebee;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white; padding: 2.5rem; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center; z-index: 10; width: 320px;
+        }
+
+        /* ซ่อนหน้าอวยพรไว้ก่อน */
+        #wish-page { display: none; }
+
+        h1 { color: #d32f2f; font-size: 1.8rem; }
+        p { color: #555; line-height: 1.6; }
+
+        .btn {
+            margin-top: 20px; padding: 12px 25px;
+            border: none; background: #e91e63; color: white;
+            border-radius: 25px; cursor: pointer; font-size: 1rem;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #c2185b; transform: scale(1.05); }
+
+        .photo-frame {
+            width: 150px; height: 150px; border-radius: 50%;
+            border: 5px solid #ffebee; margin: 15px auto;
+            object-fit: cover; display: block;
+        }
+
+        .bg-heart {
+            position: absolute; color: rgba(233, 30, 99, 0.2);
+            user-select: none; pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-page">
+        <div style="font-size: 50px; animation: pulse 1.5s infinite;">❤️</div>
+        <h1>Happy Valentine</h1>
+        <p>มีข้อความพิเศษจะบอกแหละ...</p>
+        <button class="btn" onclick="showWish()">กดดูสิ!</button>
+    </div>
+
+    <div class="card" id="wish-page">
+        <h1>ถึงคนพิเศษ ✨</h1>
+        
+        <img src="your-photo.jpg" alt="Valentine" class="photo-frame">
+        
+        <p>ขอให้มีความสุขมากๆ นะครับ<br>
+        ขอบคุณที่อยู่ข้างๆ กันเสมอ<br>
+        รักนะจุ๊บๆ!</p>
+        
+        <button class="btn" style="background: #999;" onclick="goBack()">ย้อนกลับ</button>
+    </div>
+
+    <script>
+        // ฟังก์ชันสลับหน้า
+        function showWish() {
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('wish-page').style.display = 'block';
+        }
+
+        function goBack() {
+            document.getElementById('wish-page').style.display = 'none';
+            document.getElementById('main-page').style.display = 'block';
+        }
+
+        // หัวใจร่วงหล่น (เหมือนเดิม)
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
